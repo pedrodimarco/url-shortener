@@ -1,7 +1,7 @@
 export const validateUrl = (url) => {
+  if (typeof url !== "string") return false;
   try {
-    new URL(url); // Intenta crear un objeto URL
-    return true;
+    return ["http:", "https:"].includes(new URL(url).protocol);
   } catch (err) {
     return false;
   }

@@ -22,11 +22,12 @@ A simple URL shortener service built with Node.js, Express, and MongoDB.
    npm install
    ```
 
-3. Create a `.env` file in the root directory with the following variables:
+3. Copy `.env.example` to `.env` and adjust the values:
    ```
-   MONGO_URI=your_mongodb_connection_string
+   MONGO_URI=mongodb://127.0.0.1:27017/url-shortener
    PORT=3001
    BASE=http://localhost:3001
+   ADMIN_TOKEN=your-long-random-secret
    ```
 
 4. Start the development server:
@@ -41,6 +42,7 @@ The server will run on `http://localhost:3001` (or the port specified in `.env`)
 ### Shorten a URL
 - **POST** `/api/short`
 - **Body**: `{ "origUrl": "https://example.com" }`
+- Only HTTP and HTTPS URLs are accepted.
 - **Response**: JSON object with the shortened URL details
 
 ### Redirect to Original URL
@@ -49,6 +51,8 @@ The server will run on `http://localhost:3001` (or the port specified in `.env`)
 
 ### Get All URLs (Admin)
 - **GET** `/api/`
+- Set `ADMIN_TOKEN` in `.env` and send `Authorization: Bearer <token>`.
+- If no token is configured, the endpoint is disabled. Keep this token secret and use HTTPS outside local development.
 - **Response**: JSON array of all shortened URLs
 
 ## Technologies Used
