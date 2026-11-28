@@ -9,7 +9,9 @@ A simple URL shortener service built with Node.js, Express, and MongoDB.
 - Track click counts
 - RESTful API
 
-## Installation
+## Local development
+
+Prerequisites: Node.js, npm, and Docker with the Compose plugin.
 
 1. Clone the repository:
    ```
@@ -22,20 +24,36 @@ A simple URL shortener service built with Node.js, Express, and MongoDB.
    npm install
    ```
 
-3. Copy `.env.example` to `.env` and adjust the values:
-   ```
-   MONGO_URI=mongodb://127.0.0.1:27017/url-shortener
-   PORT=3001
-   BASE=http://localhost:3001
-   ADMIN_TOKEN=your-long-random-secret
+3. Copy `.env.example` to `.env`:
+   ```sh
+   cp .env.example .env
    ```
 
-4. Start the development server:
+   The example connects to the local MongoDB container and serves the app at
+   `http://localhost:3000`. Adjust `PORT` and `BASE` together if you use a
+   different port. Set `ADMIN_TOKEN` to a long random secret only if you need
+   access to the admin endpoint.
+
+4. Start MongoDB:
+   ```sh
+   docker compose up -d
    ```
+
+5. Start the development server:
+   ```sh
    npm run dev
    ```
 
-The server will run on `http://localhost:3001` (or the port specified in `.env`).
+Open `http://localhost:3000` (or the port specified in `.env`). MongoDB listens
+only on `127.0.0.1:27017` without authentication, for local development. If
+the port is already in use by another MongoDB instance, stop that instance
+before starting Compose.
+
+The database is stored in a Docker named volume and persists when the container
+is stopped or removed. To stop MongoDB, run `docker compose down`; avoid
+`docker compose down -v` unless you intend to delete the stored data. Use
+`docker compose logs -f mongodb` to inspect its logs. For deployment, configure
+`MONGO_URI` to point to your managed database instead of the local container.
 
 ## API Endpoints
 
